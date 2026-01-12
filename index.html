@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Il mio sito</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --accent: #0071e3;
+    --bg: #f5f5f7;
+    --card: rgba(255,255,255,.7);
+    --text: #1d1d1f;
+    --sub: #6e6e73;
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ===== ACCESSO ===== */
+#gate {
+    position:fixed;
+    inset:0;
+    background:var(--bg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:10;
+}
+
+.gate-card {
+    background:var(--card);
+    backdrop-filter:blur(20px);
+    padding:50px;
+    border-radius:28px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,.15);
+    width:90%;
+    max-width:420px;
+}
+
+.gate-card h1 {
+    font-size:1.8rem;
+    margin-bottom:10px;
+}
+
+#question {
+    margin:25px 0;
+    font-size:1.2rem;
+}
+
+input {
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    border:1px solid #d2d2d7;
+    font-size:1rem;
+    text-align:center;
+    outline:none;
+}
+
+button {
+    margin-top:25px;
+    padding:14px 36px;
+    border-radius:30px;
+    border:none;
+    background:var(--accent);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover {
+    background:#005ac1;
+}
+
+#error {
+    margin-top:15px;
+    color:#c62828;
+    display:none;
+}
+
+/* ===== HERO ===== */
+header {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+header h1 {
+    font-size:3.5rem;
+    font-weight:600;
+    letter-spacing:-1px;
+}
+
+#typing {
+    margin-top:12px;
+    font-size:1.3rem;
+    color:var(--sub);
+    min-height:32px;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    max-width:900px;
+    margin:auto;
+    padding:100px 20px;
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity .8s ease, transform .8s ease;
+}
+
+section.visible {
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card {
+    background:var(--card);
+    backdrop-filter:blur(20px);
+    border-radius:28px;
+    padding:50px;
+}
+
+/* ===== TEXT ===== */
+h2 {
+    font-size:2rem;
+    margin-bottom:20px;
+}
+
+p {
+    font-size:1.15rem;
+    line-height:1.8;
+    color:#333;
+}
+
+/* ===== SKILLS ===== */
+.skills {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:30px;
+    margin-top:30px;
+}
+
+.skill {
+    padding:30px;
+    border-radius:20px;
+    background:#fff;
+    text-align:center;
+    font-weight:500;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align:center;
+    padding:50px;
+    color:var(--sub);
+    font-size:.9rem;
+}
+
+/* ===== GIOCO (INIZIALMENTE NASCOSTO) ===== */
+#gameContainer {
+    display: none;
+    text-align: center;
+    margin-top:30px;
+}
+
+#gameContainer input {
+    width:60px;
+    padding:6px;
+    text-align:center;
+}
+
+#gameContainer button {
+    margin-left:10px;
+    padding:6px 12px;
+    border-radius:12px;
+    border:none;
+    background:#ff9500;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ACCESSO -->
+<div id="gate">
+    <div class="gate-card">
+        <h1>Benvenuto/a</h1>
+        <p>Per continuare, risolvi:</p>
+        <div id="question"></div>
+        <input id="answer" type="number" placeholder="Risposta">
+        <button onclick="check()">Continua</button>
+        <div id="error">Risposta non corretta</div>
+    </div>
+</div>
+
+<header>
+    <h1>Nicolò Alberghina</h1>
+    <div id="typing"></div>
+</header>
+
+<section>
+    <div class="card">
+        <h2>Chi sono</h2>
+        <p>
+           Ho 12 anni e amo la matematica, perché mi piace risolvere problemi e capire come funzionano le cose.
+Mi diverto anche a programmare e a creare siti web, sperimentando colori, forme e idee nuove.
+Sono curioso di imparare sempre cose nuove e cerco di costruire esperienze digitali semplici, eleganti e funzionali.
+Per me, ogni piccolo progetto è un’opportunità per migliorare e divertirsi allo stesso tempo.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="card">
+        <h2>Competenze</h2>
+        <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">PYTHON</div>
+            <div class="skill">SCIENZE</div>
+            <div class="skill">TECNOLOGIA</div>
+        </div>
+    </div>
+</section>
+
+<!-- BOTTONE E GIOCO (INIZIALMENTE NASCOSTO) -->
+<section>
+    <div class="card" id="gameCard" style="text-align:center;">
+        <button id="showGame">Piccolo giochino per te!</button>
+
+        <div id="gameContainer">
+            <p>Indovina il numero tra 1 e 20:</p>
+            <input type="number" id="guess">
+            <button onclick="checkGuess()">Prova</button>
+            <p id="result" style="margin-top:12px;color:#0071e3;"></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 ·Nicolò Alberghina
+</footer>
+
+<script>
+/* ACCESSO */
+let a=Math.floor(Math.random()*10)+1;
+let b=Math.floor(Math.random()*10)+1;
+let ops=["+","-","×"];
+let op=ops[Math.floor(Math.random()*3)];
+let r=op==="+"?a+b:op==="-"?a-b:a*b;
+
+question.textContent=`Quanto fa ${a} ${op} ${b}?`;
+
+function check(){
+    if(+answer.value===r){
+        gate.style.opacity=0;
+        setTimeout(()=>{
+            gate.remove();
+            // MOSTRA IL bottone e il gioco
+            document.getElementById("showGame").style.display="inline-block";
+        },600);
+    } else error.style.display="block";
+}
+
+/* TYPING */
+const words=["Sviluppatore Web","Creativo Digitale","Design first"];
+let i=0,j=0,d=false;
+(function type(){
+    let w=words[i];
+    typing.textContent=d?w.slice(0,j--):w.slice(0,j++);
+    if(!d && j===w.length+8)d=true;
+    if(d && j===0){d=false;i=(i+1)%words.length;}
+    setTimeout(type,d?60:100);
+})();
+
+/* FADE */
+const secs=document.querySelectorAll("section");
+addEventListener("scroll",()=>{
+    secs.forEach(s=>{
+        if(s.getBoundingClientRect().top<innerHeight*.85)
+            s.classList.add("visible");
+    });
+});
+
+/* MINI GIOCO */
+const showGameBtn = document.getElementById("showGame");
+const gameContainer = document.getElementById("gameContainer");
+const result = document.getElementById("result");
+const guessInput = document.getElementById("guess");
+let secret = Math.floor(Math.random()*20)+1;
+
+showGameBtn.addEventListener("click", () => {
+    gameContainer.style.display = "block";
+});
+
+function checkGuess() {
+    const val = +guessInput.value;
+    if (val === secret) {
+        result.textContent = "Bravo! Hai indovinato!";
+        result.style.color = "green";
+    } else if (val < secret) {
+        result.textContent = "Troppo basso!";
+        result.style.color = "#0071e3";
+    } else if (val > secret) {
+        result.textContent = "Troppo alto!";
+        result.style.color = "#0071e3";
+    }
+}
+</script>
+
+</body>
+</html>
